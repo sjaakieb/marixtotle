@@ -6,4 +6,5 @@ README.md
 .tmp
 data/
 *.db
+.env
 .env*.local

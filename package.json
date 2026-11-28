@@ -9,9 +9,7 @@
 		"start": "next start",
 		"lint": "biome check --write .",
 		"test": "vitest run",
-		"db:generate": "drizzle-kit generate",
-		"deploy-dev": "pnpm dlx caprover@2.4.4 deploy -n captain-01 -a marixtotle -b develop",
-		"deploy-main": "pnpm dlx caprover@2.4.4 deploy -n captain-01 -a marixtotle -b main"
+		"db:generate": "drizzle-kit generate"
 	},
 	"dependencies": {
 		"bcryptjs": "^3.0.3",

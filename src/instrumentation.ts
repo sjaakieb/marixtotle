@@ -4,7 +4,7 @@ import {
 } from "@/lib/admin-auth";
 
 /**
- * Runs once when the server starts. Fails loudly in the CapRover logs when
+ * Runs once when the server starts. Fails loudly in the server logs when
  * the admin session secret is missing or too short, instead of surfacing it
  * only at the first login attempt. Does not crash the boot: practice mode
  * works without admin sessions.

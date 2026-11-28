@@ -35,15 +35,17 @@ pnpm build
 Node-versiebeheer gaat via pnpm (`pnpm runtime`), niet via nvm/fnm.
 Vereist: pnpm >= 12 (zie `packageManager` in package.json).
 
-## Deploy (CapRover / Coolify)
-- **Dockerfile** at root uses Next.js `output: "standalone"` (multi-stage, runs on :3000)
-- **Coolify**: New Service → From Git → Build Pack: Dockerfile → Port 3000
-- **CapRover**: `captain-definition` present → Deploy via `caprover deploy` or Git
-- Env: `PORT=3000`, `HOSTNAME=0.0.0.0` already set in Dockerfile
-- **Persistence (SQLite)**: the image declares `VOLUME /app/data`; mount it or reports + admin users are lost on redeploy:
-  - CapRover: App Config → Persistent Directories → Container Path `/app/data`
-  - Coolify: Service → Storages → Volume, destination `/app/data`
-  - Keep replicas at 1 (SQLite can't be shared between containers)
+## Deploy (Coolify)
+- **Dockerfile** at root uses Next.js `output: "standalone"` (multi-stage, runs on :3000) with a `HEALTHCHECK` on `/api/health`
+- **`docker-compose.yml`** at root for Coolify's Docker Compose build pack (volume `app-data` → `/app/data`, healthcheck included); **`.env.example`** lists the server-side env vars
+- Coolify setup (either build pack works):
+  1. New Resource → Git repository → branch `main`
+  2. Build Pack: **Dockerfile** (Port **3000**) or **Docker Compose** (this repo's `docker-compose.yml`)
+  3. Storages → add a Volume with destination path **`/app/data`** (SQLite lives at `/app/data/app.db`)
+  4. Environment Variables: `SESSION_SECRET` (≥32 chars, `openssl rand -hex 32`), plus `ADMIN_USERNAME` / `ADMIN_PASSWORD` once to seed the first admin
+  5. Health Check path: **`/api/health`**
+  6. Keep replicas at **1** (SQLite can't be shared between containers)
+- Env: `PORT=3000`, `HOSTNAME=0.0.0.0` already set in Dockerfile; `DATABASE_URL=file:/app/data/app.db`, `DATA_DIR=/app/data` are the defaults
 
 ## Foutmeldingen & beheer
 - Learners can report an inaccurate question via **⚑ Fout melden** (anonymous, with reason + optional note). Stored in SQLite (`/app/data/app.db`, Drizzle + `better-sqlite3`).
