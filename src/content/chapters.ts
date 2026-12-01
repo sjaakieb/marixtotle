@@ -3,6 +3,8 @@ import { chapter as dutchDeelwoorden2 } from "./dutch/deelwoorden2";
 import { chapter as dutchWerkwoorden1 } from "./dutch/werkwoorden1";
 import { chapter as english1 } from "./english/beginner1";
 import { chapter as englishLesson1 } from "./english/lesson1";
+import { chapter as englishLesson2 } from "./english/lesson2";
+import { chapter as englishLesson3 } from "./english/lesson3";
 import { chapter as frenchJours } from "./french/days";
 import { chapter as frenchNombres } from "./french/numbers";
 import { chapter as frenchVocabulaireA } from "./french/vocabulaireA";
@@ -48,6 +50,8 @@ const rawChapters = [
 	frenchNombres,
 	english1,
 	englishLesson1,
+	englishLesson2,
+	englishLesson3,
 	greekAlphabet,
 	greekTransliteration,
 	greekClassical1,
